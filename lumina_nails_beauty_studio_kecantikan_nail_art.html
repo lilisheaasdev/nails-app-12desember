@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Nails & Beauty — Studio Nail Art & Perawatan Estetika</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond (Serif Elegan) & Plus Jakarta Sans (Modern Clean) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FDFBF9',
+                            100: '#FAF5F0',
+                            200: '#F3E9E0',
+                        },
+                        rose: {
+                            50: '#FFF5F6',
+                            100: '#FCE7EA',
+                            200: '#F8D0D6',
+                            300: '#F1A8B4',
+                            400: '#E57A8D',
+                            500: '#D4566E',
+                            800: '#7D2E3F',
+                            900: '#5C212E',
+                        },
+                        gold: {
+                            400: '#D4AF37',
+                            500: '#C59B27',
+                            600: '#A67C1E',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(212, 86, 110, 0.08)',
+                        'gold': '0 8px 25px -5px rgba(197, 155, 39, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar & subtle utility styles */
+        body {
+            background-color: #FDFBF9;
+            color: #3D2C2E;
+        }
+        .glass-nav {
+            background: rgba(253, 251, 249, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .nail-transition {
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #ticket-printable, #ticket-printable * {
+                visibility: visible;
+            }
+            #ticket-printable {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-rose-200 selection:text-rose-900">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav border-b border-rose-100/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-rose-400 to-gold-400 flex items-center justify-center text-white shadow-soft group-hover:scale-105 transition-transform">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl font-bold tracking-tight text-rose-900 block leading-none">Lumina</span>
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-gold-600 font-semibold">Nails & Beauty</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-600">
+                    <a href="#layanan" class="hover:text-rose-500 transition-colors">Katalog Layanan</a>
+                    <a href="#virtual-studio" class="hover:text-rose-500 transition-colors flex items-center gap-1.5">
+                        <span>Virtual Nail Studio</span>
+                        <span class="px-2 py-0.5 text-[10px] font-bold bg-rose-100 text-rose-600 rounded-full">Interaktif</span>
+                    </a>
+                    <a href="#booking" class="hover:text-rose-500 transition-colors">Reservasi</a>
+                    <a href="#antrean" class="hover:text-rose-500 transition-colors flex items-center gap-1.5">
+                        <span>Jadwal & Tiket</span>
+                        <span id="nav-booking-badge" class="w-5 h-5 rounded-full bg-gold-500 text-white text-xs flex items-center justify-center font-bold">0</span>
+                    </a>
+                </nav>
+
+                <!-- CTA Button & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#booking" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-rose-900 text-cream-50 text-sm font-medium hover:bg-rose-800 transition-all shadow-soft hover:shadow-md">
+                        <span>Booking Sekarang</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl text-rose-900 hover:bg-rose-50 transition-colors" aria-label="Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream-50 border-b border-rose-100 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#layanan" class="block px-4 py-3 rounded-xl text-stone-700 hover:bg-rose-50 hover:text-rose-600 font-medium">Katalog Layanan</a>
+            <a href="#virtual-studio" class="block px-4 py-3 rounded-xl text-stone-700 hover:bg-rose-50 hover:text-rose-600 font-medium">Virtual Nail Studio</a>
+            <a href="#booking" class="block px-4 py-3 rounded-xl text-stone-700 hover:bg-rose-50 hover:text-rose-600 font-medium">Reservasi Slot</a>
+            <a href="#antrean" class="block px-4 py-3 rounded-xl text-stone-700 hover:bg-rose-50 hover:text-rose-600 font-medium">Jadwal & Tiket Saya</a>
+            <div class="pt-2">
+                <a href="#booking" class="flex justify-center items-center gap-2 w-full py-3 rounded-full bg-rose-900 text-white font-medium">
+                    <span>Booking Sekarang</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+        <!-- Decorative Background Elements -->
+        <div class="absolute top-20 right-0 -z-10 w-96 h-96 bg-rose-200/40 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-10 -z-10 w-80 h-80 bg-gold-400/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-100/80 border border-rose-200 text-rose-800 text-xs font-semibold tracking-wide uppercase">
+                        <i data-lucide="award" class="w-3.5 h-3.5 text-gold-600"></i>
+                        <span>Premium Nail Art & Aesthetic Studio</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-rose-900 leading-[1.12]">
+                        Sentuhan Seni & Keanggunan di Setiap <span class="italic font-medium text-gold-600">Ujung Jarimu</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-stone-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Nikmati pengalaman perawatan kuku higienis dengan produk gel halal & non-toksik bersertifikat. Rancang gaya kuku impianmu secara virtual sebelum berkunjung ke studio kami.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#booking" class="w-full sm:w-auto px-8 py-4 rounded-full bg-rose-900 text-cream-50 font-semibold text-sm hover:bg-rose-800 transition-all shadow-soft flex items-center justify-center gap-2">
+                            <i data-lucide="calendar-heart" class="w-4 h-4 text-gold-400"></i>
+                            <span>Booking Sekarang</span>
+                        </a>
+                        <a href="#virtual-studio" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white border border-rose-200 text-rose-900 font-semibold text-sm hover:bg-rose-50 transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="palette" class="w-4 h-4 text-rose-500"></i>
+                            <span>Coba Warna Kuku Virtual</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-rose-200/60 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-rose-900">120+</p>
+                            <p class="text-xs text-stone-500">Pilihan Warna Gel</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-rose-900">4.9 ★</p>
+                            <p class="text-xs text-stone-500">Rating Pelanggan</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-rose-900">100%</p>
+                            <p class="text-xs text-stone-500">Alat Steril Medis</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Visual Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md">
+                        <div class="rounded-[2rem] overflow-hidden bg-gradient-to-b from-rose-100 to-cream-200 p-3 shadow-soft border border-white">
+                            <img 
+                                src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x720/FCE7EA/7D2E3F?text=Lumina+Nail+Art+Studio';"
+                                alt="Koleksi Nail Art Elegan Lumina Studio" 
+                                class="w-full h-[380px] sm:h-[440px] object-cover rounded-[1.5rem]"
+                            >
+                        </div>
+
+                        <!-- Floating Promo Badge -->
+                        <div class="absolute -bottom-5 -left-4 sm:-left-6 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-soft border border-rose-100 max-w-[240px]">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gold-400/20 text-gold-600 flex items-center justify-center shrink-0">
+                                    <i data-lucide="gift" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-rose-900">Promo Kunjungan Pertama</p>
+                                    <p class="text-[11px] text-stone-500">Gratis Vitamin Kutikula & Nail Shaping</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE VIRTUAL NAIL CUSTOMIZER ==================== -->
+    <section id="virtual-studio" class="py-16 lg:py-24 bg-cream-100/70 border-y border-rose-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600">Interactive Try-On</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-rose-900 mt-2">Virtual Nail Customizer</h2>
+                <p class="text-sm sm:text-base text-stone-600 mt-3">
+                    Eksplorasi bentuk kuku dan padukan warna *gel polish* favoritmu secara langsung, lalu simpan desainnya ke dalam formulir reservasi!
+                </p>
+            </div>
+
+            <div class="bg-white rounded-[2rem] shadow-soft border border-rose-100 p-6 sm:p-10">
+                <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    
+                    <!-- Live Hand & Nail Preview Canvas (SVG Illustration) -->
+                    <div class="lg:col-span-6 flex flex-col items-center justify-center bg-gradient-to-b from-rose-50/70 to-cream-100 rounded-3xl p-6 sm:p-8 border border-rose-100/80 relative overflow-hidden">
+                        <div class="absolute top-4 left-4 flex items-center gap-2 bg-white/80 backdrop-blur px-3 py-1.5 rounded-full text-xs font-medium text-rose-900 border border-rose-100">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span>Pratinjau Langsung</span>
+                        </div>
+
+                        <!-- Skin Tone Selector Mini Pill -->
+                        <div class="absolute top-4 right-4 flex items-center gap-1.5 bg-white/80 backdrop-blur px-2.5 py-1.5 rounded-full border border-rose-100" title="Pilih Tone Kulit">
+                            <button onclick="setSkinTone('#F7D7C4')" class="w-4 h-4 rounded-full border border-stone-300 bg-[#F7D7C4] hover:scale-110 transition-transform" aria-label="Fair Skin"></button>
+                            <button onclick="setSkinTone('#E5B89B')" class="w-4 h-4 rounded-full border border-stone-300 bg-[#E5B89B] hover:scale-110 transition-transform" aria-label="Medium Skin"></button>
+                            <button onclick="setSkinTone('#C68E6B')" class="w-4 h-4 rounded-full border border-stone-300 bg-[#C68E6B] hover:scale-110 transition-transform" aria-label="Tan Skin"></button>
+                            <button onclick="setSkinTone('#8D5A3C')" class="w-4 h-4 rounded-full border border-stone-300 bg-[#8D5A3C] hover:scale-110 transition-transform" aria-label="Deep Skin"></button>
+                        </div>
+
+                        <!-- Stylized Interactive Hand SVG -->
+                        <svg id="nail-preview-svg" viewBox="0 0 360 360" class="w-full max-w-[320px] h-auto drop-shadow-md mt-6">
+                            <defs>
+                                <radialGradient id="nailShine" cx="35%" cy="30%" r="65%">
+                                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+                                    <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.1"/>
+                                    <stop offset="100%" stop-color="#000000" stop-opacity="0.08"/>
+                                </radialGradient>
+                            </defs>
+
+                            <!-- Palm & Wrist Base -->
+                            <g id="hand-skin-group" fill="#E5B89B" class="transition-colors duration-300">
+                                <!-- Wrist & Palm -->
+                                <path d="M105,360 L112,245 C102,225 85,205 68,185 C58,173 72,158 86,168 L115,192 L116,110 C116,96 138,96 138,110 L141,175 L155,82 C157,68 180,68 181,83 L182,172 L198,90 C200,76 222,78 221,92 L216,180 L236,118 C240,105 260,110 256,124 L238,225 C234,250 225,270 222,360 Z" />
+                            </g>
+
+                            <!-- Subtle Finger Creases -->
+                            <g stroke="#000000" stroke-opacity="0.08" stroke-width="1.5" fill="none" stroke-linecap="round">
+                                <path d="M122,145 Q127,148 132,145" />
+                                <path d="M161,130 Q168,133 175,130" />
+                                <path d="M202,135 Q209,138 215,135" />
+                                <path d="M238,155 Q244,158 249,155" />
+                            </g>
+
+                            <!-- Dynamic Nails Group (Updated via JS for Shape, Color, Finish & Accent) -->
+                            <g id="nails-layer">
+                                <!-- Thumb Nail -->
+                                <g transform="translate(69, 165) rotate(-38)">
+                                    <path id="nail-0" d="" fill="#E57A8D" class="nail-transition" />
+                                    <path id="nail-shine-0" d="" fill="url(#nailShine)" pointer-events="none" />
+                                    <circle id="nail-gem-0" cx="0" cy="4" r="2.2" fill="#D4AF37" class="hidden" />
+                                </g>
+                                <!-- Index Nail -->
+                                <g transform="translate(127, 98)">
+                                    <path id="nail-1" d="" fill="#E57A8D" class="nail-transition" />
+                                    <path id="nail-shine-1" d="" fill="url(#nailShine)" pointer-events="none" />
+                                    <circle id="nail-gem-1" cx="0" cy="5" r="2.5" fill="#D4AF37" class="hidden" />
+                                </g>
+                                <!-- Middle Nail -->
+                                <g transform="translate(168, 70)">
+                                    <path id="nail-2" d="" fill="#E57A8D" class="nail-transition" />
+                                    <path id="nail-shine-2" d="" fill="url(#nailShine)" pointer-events="none" />
+                                    <circle id="nail-gem-2" cx="0" cy="5" r="2.5" fill="#D4AF37" class="hidden" />
+                                </g>
+                                <!-- Ring Nail (Accent Finger) -->
+                                <g transform="translate(210, 78)">
+                                    <path id="nail-3" d="" fill="#E57A8D" class="nail-transition" />
+                                    <path id="nail-shine-3" d="" fill="url(#nailShine)" pointer-events="none" />
+                                    <circle id="nail-gem-3" cx="0" cy="5" r="2.8" fill="#D4AF37" class="hidden" />
+                                </g>
+                                <!-- Pinky Nail -->
+                                <g transform="translate(247, 108) rotate(8)">
+                                    <path id="nail-4" d="" fill="#E57A8D" class="nail-transition" />
+                                    <path id="nail-shine-4" d="" fill="url(#nailShine)" pointer-events="none" />
+                                    <circle id="nail-gem-4" cx="0" cy="4" r="2.2" fill="#D4AF37" class="hidden" />
+                                </g>
+                            </g>
+                        </svg>
+
+                        <!-- Active Design Summary Tag -->
+                        <div class="mt-4 text-center">
+                            <p id="preview-summary-text" class="text-sm font-semibold text-rose-900">Bentuk Almond • Rose Quartz Glossy</p>
+                            <p class="text-xs text-stone-500 mt-0.5">Klik tombol di samping untuk menyesuaikan gaya</p>
+                        </div>
+                    </div>
+
+                    <!-- Customizer Controls -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <!-- Step 1: Nail Shape -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">1. Pilih Bentuk Kuku (Nail Shape)</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="shape-selector">
+                                <button type="button" onclick="selectShape('Almond')" data-shape="Almond" class="shape-btn active px-4 py-3 rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-900 text-sm font-semibold transition-all">
+                                    Almond
+                                </button>
+                                <button type="button" onclick="selectShape('Coffin')" data-shape="Coffin" class="shape-btn px-4 py-3 rounded-2xl border border-stone-200 hover:border-rose-300 text-stone-700 text-sm font-medium transition-all">
+                                    Coffin
+                                </button>
+                                <button type="button" onclick="selectShape('Square')" data-shape="Square" class="shape-btn px-4 py-3 rounded-2xl border border-stone-200 hover:border-rose-300 text-stone-700 text-sm font-medium transition-all">
+                                    Square
+                                </button>
+                                <button type="button" onclick="selectShape('Stiletto')" data-shape="Stiletto" class="shape-btn px-4 py-3 rounded-2xl border border-stone-200 hover:border-rose-300 text-stone-700 text-sm font-medium transition-all">
+                                    Stiletto
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Gel Polish Color -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">2. Pilih Warna Gel Polish</label>
+                            <div class="grid grid-cols-4 sm:grid-cols-6 gap-3" id="color-palette">
+                                <!-- Generated via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Finishing & Aksesoris -->
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2.5">3. Efek Lapisan (Top Coat)</label>
+                                <div class="flex gap-2">
+                                    <button type="button" id="finish-glossy" onclick="setFinish('Glossy')" class="flex-1 py-2.5 px-3 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 text-xs font-semibold">
+                                        ✨ Glossy Shine
+                                    </button>
+                                    <button type="button" id="finish-matte" onclick="setFinish('Matte')" class="flex-1 py-2.5 px-3 rounded-xl border border-stone-200 text-stone-600 text-xs font-medium">
+                                        Velvet Matte
+                                    </button>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2.5">4. Aksen Kristal Emas</label>
+                                <button type="button" id="toggle-gems-btn" onclick="toggleGoldGems()" class="w-full py-2.5 px-3 rounded-xl border border-stone-200 hover:border-gold-400 text-stone-700 text-xs font-medium flex items-center justify-center gap-2 transition-all">
+                                    <i data-lucide="gem" class="w-4 h-4 text-gold-500"></i>
+                                    <span id="gems-btn-label">Tambah Crystal Studs</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Apply to Booking CTA -->
+                        <div class="pt-2">
+                            <button type="button" onclick="applyCustomDesignToBooking()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-rose-900 to-rose-800 text-white font-semibold text-sm hover:opacity-95 transition-all shadow-soft flex items-center justify-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400"></i>
+                                <span>Gunakan Desain Ini untuk Booking</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CATALOG SECTION ==================== -->
+    <section id="layanan" class="py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600">Menu Perawatan</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-rose-900 mt-2">Katalog Layanan & Harga</h2>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap gap-2" id="category-filters">
+                    <button onclick="filterServices('Semua')" data-cat="Semua" class="cat-btn active px-4 py-2 rounded-full bg-rose-900 text-white text-xs sm:text-sm font-medium transition-all">
+                        Semua Layanan
+                    </button>
+                    <button onclick="filterServices('Manicure')" data-cat="Manicure" class="cat-btn px-4 py-2 rounded-full bg-rose-50 text-rose-900 hover:bg-rose-100 text-xs sm:text-sm font-medium transition-all">
+                        Manicure
+                    </button>
+                    <button onclick="filterServices('Nail Art')" data-cat="Nail Art" class="cat-btn px-4 py-2 rounded-full bg-rose-50 text-rose-900 hover:bg-rose-100 text-xs sm:text-sm font-medium transition-all">
+                        Nail Art
+                    </button>
+                    <button onclick="filterServices('Pedicure')" data-cat="Pedicure" class="cat-btn px-4 py-2 rounded-full bg-rose-50 text-rose-900 hover:bg-rose-100 text-xs sm:text-sm font-medium transition-all">
+                        Pedicure
+                    </button>
+                    <button onclick="filterServices('Eyelash & Brow')" data-cat="Eyelash & Brow" class="cat-btn px-4 py-2 rounded-full bg-rose-50 text-rose-900 hover:bg-rose-100 text-xs sm:text-sm font-medium transition-all">
+                        Eyelash & Brow
+                    </button>
+                </div>
+            </div>
+
+            <!-- Service Cards Grid -->
+            <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Cards rendered dynamically by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BOOKING & LIVE DASHBOARD SECTION ==================== -->
+    <section id="booking" class="py-16 lg:py-24 bg-gradient-to-b from-cream-100/80 to-rose-50/50 border-t border-rose-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- Left Column: Interactive Booking Form -->
+                <div class="lg:col-span-6 bg-white rounded-[2rem] p-6 sm:p-8 shadow-soft border border-rose-100">
+                    <div class="mb-6">
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600">Reservasi Online</span>
+                        <h2 class="font-serif text-3xl font-bold text-rose-900 mt-1">Jadwalkan Sesi Cantikmu</h2>
+                        <p class="text-sm text-stone-500 mt-1">Isi detail di bawah ini untuk mendapatkan nomor antrean & e-ticket instan.</p>
+                    </div>
+
+                    <form id="booking-form" class="space-y-4">
+                        <!-- Nama Pelanggan & WhatsApp -->
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="cust-name" class="block text-xs font-semibold text-stone-700 mb-1.5">Nama Lengkap *</label>
+                                <input type="text" id="cust-name" required placeholder="Contoh: Clara Wijaya" class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-rose-400 focus:ring-2 focus:ring-rose-100 outline-none text-sm transition-all">
+                            </div>
+                            <div>
+                                <label for="cust-phone" class="block text-xs font-semibold text-stone-700 mb-1.5">Nomor WhatsApp *</label>
+                                <input type="tel" id="cust-phone" required placeholder="0812-3456-7890" class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-rose-400 focus:ring-2 focus:ring-rose-100 outline-none text-sm transition-all">
+                            </div>
+                        </div>
+
+                        <!-- Pilih Layanan -->
+                        <div>
+                            <label for="service-select" class="block text-xs font-semibold text-stone-700 mb-1.5">Pilih Layanan Utama *</label>
+                            <select id="service-select" required class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-rose-400 focus:ring-2 focus:ring-rose-100 outline-none text-sm bg-white transition-all">
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+
+                        <!-- Pilih Nail Artist -->
+                        <div>
+                            <label class="block text-xs font-semibold text-stone-700 mb-2">Pilih Nail Artist / Terapis *</label>
+                            <div class="grid grid-cols-3 gap-2.5" id="artist-selector">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="artist" value="Kak Michelle (Senior Nail Artist)" class="peer sr-only" checked>
+                                    <div class="p-3 rounded-xl border border-stone-200 peer-checked:border-rose-500 peer-checked:bg-rose-50 text-center transition-all">
+                                        <p class="text-xs font-bold text-rose-900">Kak Michelle</p>
+                                        <p class="text-[10px] text-stone-500">Senior Artist</p>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="artist" value="Kak Nadya (3D Art Specialist)" class="peer sr-only">
+                                    <div class="p-3 rounded-xl border border-stone-200 peer-checked:border-rose-500 peer-checked:bg-rose-50 text-center transition-all">
+                                        <p class="text-xs font-bold text-rose-900">Kak Nadya</p>
+                                        <p class="text-[10px] text-stone-500">3D Art Expert</p>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="artist" value="Kak Sasha (Lash & Spa)" class="peer sr-only">
+                                    <div class="p-3 rounded-xl border border-stone-200 peer-checked:border-rose-500 peer-checked:bg-rose-50 text-center transition-all">
+                                        <p class="text-xs font-bold text-rose-900">Kak Sasha</p>
+                                        <p class="text-[10px] text-stone-500">Lash & Spa</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Tanggal & Jam -->
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="book-date" class="block text-xs font-semibold text-stone-700 mb-1.5">Tanggal Kunjungan *</label>
+                                <input type="date" id="book-date" required class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-rose-400 focus:ring-2 focus:ring-rose-100 outline-none text-sm transition-all">
+                            </div>
+                            <div>
+                                <label for="book-time" class="block text-xs font-semibold text-stone-700 mb-1.5">Jam Sesi *</label>
+                                <select id="book-time" required class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-rose-400 focus:ring-2 focus:ring-rose-100 outline-none text-sm bg-white transition-all">
+                                    <option value="10:00 WIB">10:00 WIB (Pagi)</option>
+                                    <option value="12:30 WIB">12:30 WIB (Siang)</option>
+                                    <option value="15:00 WIB" selected>15:00 WIB (Sore)</option>
+                                    <option value="17:30 WIB">17:30 WIB (Petang)</option>
+                                    <option value="19:30 WIB">19:30 WIB (Malam)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Catatan / Custom Design Note -->
+                        <div>
+                            <label for="book-notes" class="block text-xs font-semibold text-stone-700 mb-1.5">Catatan Desain / Preferensi Virtual Studio</label>
+                            <textarea id="book-notes" rows="2" placeholder="Contoh: Bentuk Almond, warna Rose Quartz Glossy..." class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:border-rose-400 focus:ring-2 focus:ring-rose-100 outline-none text-sm transition-all"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-2xl bg-rose-900 text-white font-semibold text-sm hover:bg-rose-800 transition-all shadow-soft flex items-center justify-center gap-2">
+                            <i data-lucide="ticket" class="w-4 h-4 text-gold-400"></i>
+                            <span>Konfirmasi Booking & Buat E-Ticket</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right Column: Live Appointment & Queue Dashboard -->
+                <div id="antrean" class="lg:col-span-6 space-y-6">
+                    <div class="bg-white rounded-[2rem] p-6 sm:p-8 shadow-soft border border-rose-100">
+                        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-rose-100">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Live Studio Dashboard</span>
+                                </div>
+                                <h3 class="font-serif text-2xl font-bold text-rose-900 mt-1">Daftar Reservasi & Antrean</h3>
+                            </div>
+                            <button onclick="resetDemoBookings()" class="text-xs text-stone-400 hover:text-rose-600 underline transition-colors" title="Reset data contoh untuk presentasi">
+                                Reset Data Demo
+                            </button>
+                        </div>
+
+                        <!-- Stats Summary Mini Bar -->
+                        <div class="grid grid-cols-2 gap-3 my-5">
+                            <div class="p-3.5 rounded-2xl bg-rose-50/80 border border-rose-100">
+                                <p class="text-xs text-stone-500">Total Booking Aktif</p>
+                                <p id="stat-total-bookings" class="font-serif text-2xl font-bold text-rose-900">0 Sesi</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-cream-100 border border-rose-100">
+                                <p class="text-xs text-stone-500">Estimasi Pendapatan</p>
+                                <p id="stat-total-revenue" class="font-serif text-2xl font-bold text-gold-600">Rp 0</p>
+                            </div>
+                        </div>
+
+                        <!-- Bookings List Container -->
+                        <div id="bookings-list" class="space-y-3 max-h-[460px] overflow-y-auto pr-1">
+                            <!-- Booking cards rendered dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-rose-900 text-cream-100 py-12 border-t border-rose-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 items-center">
+                <div>
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-full bg-gold-500 flex items-center justify-center text-rose-900">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        </div>
+                        <span class="font-serif text-2xl font-bold text-white">Lumina Nails & Beauty</span>
+                    </div>
+                    <p class="text-xs text-rose-200 mt-3 leading-relaxed max-w-sm">
+                        Studio perawatan kuku modern yang mengutamakan higienitas, estetika, dan kenyamanan. Siap melayani reservasi harian maupun acara spesialmu.
+                    </p>
+                </div>
+
+                <div class="text-xs text-rose-200 space-y-2">
+                    <p class="font-bold text-white uppercase tracking-wider">Jam Operasional & Lokasi</p>
+                    <p class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-gold-400"></i> Jl. Soekarno Hatta No. 88, Lowokwaru, Malang</p>
+                    <p class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-gold-400"></i> Setiap Hari: 10.00 – 21.00 WIB</p>
+                </div>
+
+                <div class="md:text-right">
+                    <p class="text-xs text-rose-200">© 2026 Lumina Nails & Beauty Studio.</p>
+                    <p class="text-[11px] text-rose-300/80 mt-1">Static Web App Ready • Siap Deploy ke Skalo / Vercel / Netlify</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== E-TICKET MODAL (FOR PRESENTATION & DOWNLOAD/PRINT) ==================== -->
+    <div id="ticket-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-[2rem] max-w-md w-full overflow-hidden shadow-2xl border border-rose-100 animate-[fadeIn_0.25s_ease-out]">
+            <!-- Printable Ticket Area -->
+            <div id="ticket-printable" class="bg-white">
+                <!-- Ticket Header -->
+                <div class="bg-gradient-to-r from-rose-900 to-rose-800 p-6 text-center text-white relative">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-[10px] font-bold uppercase tracking-widest text-gold-400 mb-2">
+                        E-Ticket Reservasi Resmi
+                    </span>
+                    <h3 class="font-serif text-2xl font-bold">Lumina Nails & Beauty</h3>
+                    <p class="text-xs text-rose-200 mt-0.5">Jl. Soekarno Hatta No. 88, Malang</p>
+                </div>
+
+                <!-- Ticket Body -->
+                <div class="p-6 space-y-4">
+                    <div class="flex justify-between items-center pb-3 border-b border-dashed border-rose-200">
+                        <div>
+                            <p class="text-[11px] text-stone-400 uppercase">Kode Booking</p>
+                            <p id="modal-ticket-id" class="font-mono text-lg font-bold text-rose-900">#LMN-8821</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[11px] text-stone-400 uppercase">Status</p>
+                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                                Terkonfirmasi
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 text-sm">
+                        <div>
+                            <p class="text-[11px] text-stone-400">Nama Pelanggan</p>
+                            <p id="modal-cust-name" class="font-semibold text-stone-800">-</p>
+                        </div>
+                        <div>
+                            <p class="text-[11px] text-stone-400">WhatsApp</p>
+                            <p id="modal-cust-phone" class="font-semibold text-stone-800">-</p>
+                        </div>
+                        <div>
+                            <p class="text-[11px] text-stone-400">Tanggal & Waktu</p>
+                            <p id="modal-datetime" class="font-semibold text-stone-800">-</p>
+                        </div>
+                        <div>
+                            <p class="text-[11px] text-stone-400">Nail Artist</p>
+                            <p id="modal-artist" class="font-semibold text-stone-800">-</p>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-cream-100 border border-rose-100">
+                        <p class="text-[11px] text-stone-500">Layanan Dipilih</p>
+                        <div class="flex justify-between items-center mt-0.5">
+                            <p id="modal-service" class="font-bold text-rose-900 text-sm">-</p>
+                            <p id="modal-price" class="font-bold text-gold-600 text-sm">-</p>
+                        </div>
+                        <p id="modal-notes" class="text-xs text-stone-600 mt-2 pt-2 border-t border-rose-200/60 italic">Catatan: -</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Action Buttons (Hidden on Print) -->
+            <div class="px-6 pb-6 pt-2 flex flex-col sm:flex-row gap-2.5 bg-white">
+                <button onclick="window.print()" class="flex-1 py-3 px-4 rounded-xl bg-rose-900 text-white text-xs font-semibold hover:bg-rose-800 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="printer" class="w-4 h-4 text-gold-400"></i>
+                    <span>Cetak / Simpan PDF</span>
+                </button>
+                <button onclick="copyTicketSummary()" class="flex-1 py-3 px-4 rounded-xl bg-rose-50 text-rose-900 text-xs font-semibold hover:bg-rose-100 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                    <span>Salin Ringkasan</span>
+                </button>
+                <button onclick="closeTicketModal()" class="py-3 px-4 rounded-xl border border-stone-200 text-stone-600 text-xs font-semibold hover:bg-stone-50 transition-all">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-rose-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 border border-rose-700">
+            <i data-lucide="sparkles" class="w-5 h-5 text-gold-400 shrink-0"></i>
+            <p id="toast-message" class="text-xs sm:text-sm font-medium">Notifikasi berhasil!</p>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        // 1. DATA KATALOG LAYANAN
+        const SERVICES_DATA = [
+            {
+                id: 'srv-1',
+                name: 'Classic Russian Manicure + Gel',
+                category: 'Manicure',
+                price: 165000,
+                duration: '60 Menit',
+                popular: true,
+                desc: 'Pembersihan kutikula presisi teknik Russian, shaping kuku, dan 1 warna gel polish premium.',
+                image: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'srv-2',
+                name: 'Korean Aura & Blush Nail Art',
+                category: 'Nail Art',
+                price: 245000,
+                duration: '90 Menit',
+                popular: true,
+                desc: 'Desain gradasi aura lembut ala Korea lengkap dengan aksen chrome atau kristal Swarovski.',
+                image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'srv-3',
+                name: '3D Sculpture & Cat Eye Magnetic',
+                category: 'Nail Art',
+                price: 285000,
+                duration: '110 Menit',
+                popular: false,
+                desc: 'Efek kilau velvet cat-eye magnetik dengan ukiran gel 3D timbul eksklusif di 4 jari.',
+                image: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'srv-4',
+                name: 'Soft Gel Nail Extension',
+                category: 'Nail Art',
+                price: 310000,
+                duration: '120 Menit',
+                popular: false,
+                desc: 'Penyambungan kuku ringan & natural (Almond/Coffin/Stiletto) termasuk warna gel pilihan.',
+                image: 'https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'srv-5',
+                name: 'Rose Milk Spa Pedicure + Gel',
+                category: 'Pedicure',
+                price: 210000,
+                duration: '75 Menit',
+                popular: true,
+                desc: 'Rendaman kaki kelopak mawar & susu, scrub eksfoliasi tumit, pijat relaksasi, dan gel polish.',
+                image: 'https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'srv-6',
+                name: 'Express Callus & Pedicure Care',
+                category: 'Pedicure',
+                price: 145000,
+                duration: '50 Menit',
+                popular: false,
+                desc: 'Perawatan kesehatan kuku kaki, pembersihan kapalan lembut, dan vitamin penguat kuku.',
+                image: 'https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'srv-7',
+                name: 'Wispy Cashmere Eyelash Extension',
+                category: 'Eyelash & Brow',
+                price: 260000,
+                duration: '90 Menit',
+                popular: true,
+                desc: 'Bulu mata super ringan & lembut dengan efek lentik natural yang tahan hingga 4 minggu.',
+                image: 'https://images.unsplash.com/photo-1583001931096-959e9a1a6223?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'srv-8',
+                name: 'Keratin Lash Lift & Brow Lamination',
+                category: 'Eyelash & Brow',
+                price: 230000,
+                duration: '65 Menit',
+                popular: false,
+                desc: 'Pelentikan bulu mata asli dengan serum keratin dan perapian arah alis agar tampak bervolume.',
+                image: 'https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=600&q=80'
+            }
+        ];
+
+        // 2. DATA WARNA GEL POLISH UNTUK VIRTUAL STUDIO
+        const POLISH_COLORS = [
+            { name: 'Rose Quartz', hex: '#E57A8D' },
+            { name: 'Blush Nude', hex: '#E8B4B8' },
+            { name: 'Milky Cream', hex: '#F5EAE6' },
+            { name: 'Burgundy Wine', hex: '#7D2E3F' },
+            { name: 'Champagne Gold', hex: '#D4AF37' },
+            { name: 'Matcha Sage', hex: '#9CAF88' },
+            { name: 'Lilac Mist', hex: '#C3B1E1' },
+            { name: 'Terracotta', hex: '#C86D51' },
+            { name: 'Espresso', hex: '#593A2E' },
+            { name: 'Sky Pastel', hex: '#A7C7E7' },
+            { name: 'Cherry Red', hex: '#B81D38' },
+            { name: 'Midnight Noir', hex: '#262324' }
+        ];
+
+        // SVG Path untuk bentuk kuku yang berbeda
+        const NAIL_SHAPES = {
+            Almond: "M -8,16 L -8,4 C -8,-6 -3,-15 0,-16 C 3,-15 8,-6 8,4 L 8,16 Q 0,19 -8,16 Z",
+            Coffin: "M -8,16 L -6,-13 L 6,-13 L 8,16 Q 0,19 -8,16 Z",
+            Square: "M -8,16 L -8,-11 Q -8,-13 -6,-13 L 6,-13 Q 8,-13 8,-11 L 8,16 Q 0,19 -8,16 Z",
+            Stiletto: "M -8,16 L -7,2 C -5,-8 -1,-17 0,-19 C 1,-17 5,-8 7,2 L 8,16 Q 0,19 -8,16 Z"
+        };
+
+        // State Virtual Customizer
+        let customizerState = {
+            shape: 'Almond',
+            colorName: 'Rose Quartz',
+            colorHex: '#E57A8D',
+            finish: 'Glossy',
+            hasGems: false
+        };
+
+        // State Bookings (LocalStorage)
+        const STORAGE_KEY = 'lumina_nails_bookings_v1';
+        let bookings = [];
+        let activeTicketData = null;
+
+        // Helper Format Rupiah
+        function formatIDR(amount) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(amount);
+        }
+
+        // Helper Toast Notification
+        function showToast(msg) {
+            const toast = document.getElementById('toast-box');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        // ==================== VIRTUAL NAIL CUSTOMIZER FUNCTIONS ====================
+        function initCustomizer() {
+            const paletteContainer = document.getElementById('color-palette');
+            paletteContainer.innerHTML = POLISH_COLORS.map((c, idx) => `
+                <button type="button" 
+                    onclick="selectColor('${c.name}', '${c.hex}', this)" 
+                    title="${c.name}"
+                    class="color-swatch group flex flex-col items-center gap-1 p-1.5 rounded-xl border ${idx === 0 ? 'border-rose-500 bg-rose-50' : 'border-transparent hover:bg-stone-50'} transition-all">
+                    <span class="w-8 h-8 rounded-full shadow-inner border border-black/10 block group-hover:scale-110 transition-transform" style="background-color: ${c.hex}"></span>
+                    <span class="text-[10px] font-medium text-stone-600 truncate w-full text-center">${c.name.split(' ')[0]}</span>
+                </button>
+            `).join('');
+
+            updateNailPreview();
+        }
+
+        function selectShape(shape) {
+            customizerState.shape = shape;
+            document.querySelectorAll('.shape-btn').forEach(btn => {
+                if (btn.dataset.shape === shape) {
+                    btn.className = 'shape-btn active px-4 py-3 rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-900 text-sm font-semibold transition-all';
+                } else {
+                    btn.className = 'shape-btn px-4 py-3 rounded-2xl border border-stone-200 hover:border-rose-300 text-stone-700 text-sm font-medium transition-all';
+                }
+            });
+            updateNailPreview();
+        }
+
+        function selectColor(name, hex, btnEl) {
+            customizerState.colorName = name;
+            customizerState.colorHex = hex;
+            document.querySelectorAll('.color-swatch').forEach(el => {
+                el.classList.remove('border-rose-500', 'bg-rose-50');
+                el.classList.add('border-transparent');
+            });
+            if (btnEl) {
+                btnEl.classList.remove('border-transparent');
+                btnEl.classList.add('border-rose-500', 'bg-rose-50');
+            }
+            updateNailPreview();
+        }
+
+        function setFinish(finish) {
+            customizerState.finish = finish;
+            const glossyBtn = document.getElementById('finish-glossy');
+            const matteBtn = document.getElementById('finish-matte');
+
+            if (finish === 'Glossy') {
+                glossyBtn.className = 'flex-1 py-2.5 px-3 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 text-xs font-semibold';
+                matteBtn.className = 'flex-1 py-2.5 px-3 rounded-xl border border-stone-200 text-stone-600 text-xs font-medium';
+            } else {
+                matteBtn.className = 'flex-1 py-2.5 px-3 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 text-xs font-semibold';
+                glossyBtn.className = 'flex-1 py-2.5 px-3 rounded-xl border border-stone-200 text-stone-600 text-xs font-medium';
+            }
+            updateNailPreview();
+        }
+
+        function toggleGoldGems() {
+            customizerState.hasGems = !customizerState.hasGems;
+            const btn = document.getElementById('toggle-gems-btn');
+            const label = document.getElementById('gems-btn-label');
+
+            if (customizerState.hasGems) {
+                btn.classList.add('border-gold-500', 'bg-gold-400/10', 'text-rose-900', 'font-semibold');
+                label.textContent = 'Crystal Studs Aktif';
+            } else {
+                btn.classList.remove('border-gold-500', 'bg-gold-400/10', 'text-rose-900', 'font-semibold');
+                label.textContent = 'Tambah Crystal Studs';
+            }
+            updateNailPreview();
+        }
+
+        function setSkinTone(hex) {
+            document.getElementById('hand-skin-group').setAttribute('fill', hex);
+        }
+
+        function updateNailPreview() {
+            const pathData = NAIL_SHAPES[customizerState.shape];
+            for (let i = 0; i < 5; i++) {
+                const nailEl = document.getElementById(`nail-${i}`);
+                const shineEl = document.getElementById(`nail-shine-${i}`);
+                const gemEl = document.getElementById(`nail-gem-${i}`);
+
+                nailEl.setAttribute('d', pathData);
+                nailEl.setAttribute('fill', customizerState.colorHex);
+
+                shineEl.setAttribute('d', pathData);
+                shineEl.style.opacity = customizerState.finish === 'Glossy' ? '1' : '0.15';
+
+                if (customizerState.hasGems) {
+                    gemEl.classList.remove('hidden');
+                } else {
+                    gemEl.classList.add('hidden');
+                }
+            }
+
+            const gemText = customizerState.hasGems ? ' + Gold Crystals' : '';
+            document.getElementById('preview-summary-text').textContent = 
+                `Bentuk ${customizerState.shape} • ${customizerState.colorName} (${customizerState.finish}${gemText})`;
+        }
+
+        function applyCustomDesignToBooking() {
+            const summary = document.getElementById('preview-summary-text').textContent;
+            const notesField = document.getElementById('book-notes');
+            const serviceSelect = document.getElementById('service-select');
+
+            // Otomatis pilih layanan Nail Art jika masih default
+            serviceSelect.value = 'srv-2';
+            notesField.value = `Custom Virtual Studio: ${summary}`;
+
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+            showToast('Desain kuku virtual berhasil disalin ke form booking!');
+        }
+
+        // ==================== SERVICE CATALOG FUNCTIONS ====================
+        function renderServices(category = 'Semua') {
+            const grid = document.getElementById('services-grid');
+            const filtered = category === 'Semua' 
+                ? SERVICES_DATA 
+                : SERVICES_DATA.filter(s => s.category === category);
+
+            grid.innerHTML = filtered.map(srv => `
+                <div class="group bg-white rounded-3xl border border-rose-100 overflow-hidden shadow-soft hover:shadow-lg transition-all duration-300 flex flex-col">
+                    <div class="relative h-48 overflow-hidden bg-rose-50">
+                        <img src="${srv.image}" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x400/FCE7EA/7D2E3F?text=${encodeURIComponent(srv.name)}';"
+                             alt="${srv.name}" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 flex gap-1.5">
+                            <span class="px-2.5 py-1 rounded-full bg-white/90 backdrop-blur text-[10px] font-bold text-rose-900">
+                                ${srv.category}
+                            </span>
+                            ${srv.popular ? `<span class="px-2.5 py-1 rounded-full bg-gold-500 text-white text-[10px] font-bold">Favorit</span>` : ''}
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1.5 text-xs text-stone-400 mb-1">
+                                <i data-lucide="clock" class="w-3.5 h-3.5 text-rose-400"></i>
+                                <span>${srv.duration}</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-rose-900 leading-snug">${srv.name}</h3>
+                            <p class="text-xs text-stone-500 mt-2 leading-relaxed">${srv.desc}</p>
+                        </div>
+
+                        <div class="pt-4 mt-4 border-t border-rose-50 flex items-center justify-between gap-2">
+                            <div>
+                                <p class="text-[10px] text-stone-400 uppercase">Mulai dari</p>
+                                <p class="font-bold text-base text-rose-900">${formatIDR(srv.price)}</p>
+                            </div>
+                            <button onclick="selectServiceForBooking('${srv.id}')" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-900 text-rose-900 hover:text-white text-xs font-semibold transition-all">
+                                Pilih Layanan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function filterServices(category) {
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'cat-btn active px-4 py-2 rounded-full bg-rose-900 text-white text-xs sm:text-sm font-medium transition-all';
+                } else {
+                    btn.className = 'cat-btn px-4 py-2 rounded-full bg-rose-50 text-rose-900 hover:bg-rose-100 text-xs sm:text-sm font-medium transition-all';
+                }
+            });
+            renderServices(category);
+        }
+
+        function selectServiceForBooking(serviceId) {
+            const select = document.getElementById('service-select');
+            select.value = serviceId;
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+            const srv = SERVICES_DATA.find(s => s.id === serviceId);
+            showToast(`Layanan "${srv.name}" dipilih!`);
+        }
+
+        // ==================== BOOKING & LOCALSTORAGE DASHBOARD ====================
+        function populateServiceDropdown() {
+            const select = document.getElementById('service-select');
+            select.innerHTML = SERVICES_DATA.map(s => 
+                `<option value="${s.id}">${s.name} — ${formatIDR(s.price)} (${s.duration})</option>`
+            ).join('');
+        }
+
+        function setDefaultDate() {
+            const dateInput = document.getElementById('book-date');
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            dateInput.value = `${yyyy}-${mm}-${dd}`;
+            dateInput.min = `${yyyy}-${mm}-${dd}`;
+        }
+
+        function getInitialDemoBookings() {
+            const todayStr = new Date().toISOString().split('T')[0];
+            return [
+                {
+                    id: 'LMN-2041',
+                    name: 'Aurelia Putri',
+                    phone: '0812-9988-7766',
+                    serviceId: 'srv-2',
+                    serviceName: 'Korean Aura & Blush Nail Art',
+                    price: 245000,
+                    artist: 'Kak Michelle (Senior Nail Artist)',
+                    date: todayStr,
+                    time: '12:30 WIB',
+                    notes: 'Bentuk Almond • Rose Quartz (Glossy)',
+                    status: 'Selesai'
+                },
+                {
+                    id: 'LMN-2042',
+                    name: 'Nadia Kusuma',
+                    phone: '0857-4433-2211',
+                    serviceId: 'srv-5',
+                    serviceName: 'Rose Milk Spa Pedicure + Gel',
+                    price: 210000,
+                    artist: 'Kak Sasha (Lash & Spa)',
+                    date: todayStr,
+                    time: '15:00 WIB',
+                    notes: 'Warna Milky Cream',
+                    status: 'Terkonfirmasi'
+                }
+            ];
+        }
+
+        function loadBookings() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    bookings = JSON.parse(raw);
+                } else {
+                    bookings = getInitialDemoBookings();
+                    saveBookings();
+                }
+            } catch (e) {
+                bookings = getInitialDemoBookings();
+            }
+            renderBookingsDashboard();
+        }
+
+        function saveBookings() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+            } catch (e) {
+                console.warn('LocalStorage tidak tersedia:', e);
+            }
+        }
+
+        function resetDemoBookings() {
+            bookings = getInitialDemoBookings();
+            saveBookings();
+            renderBookingsDashboard();
+            showToast('Data antrean demo berhasil di-reset!');
+        }
+
+        function renderBookingsDashboard() {
+            const listEl = document.getElementById('bookings-list');
+            const badgeEl = document.getElementById('nav-booking-badge');
+            const totalStatEl = document.getElementById('stat-total-bookings');
+            const revStatEl = document.getElementById('stat-total-revenue');
+
+            badgeEl.textContent = bookings.length;
+            totalStatEl.textContent = `${bookings.length} Sesi`;
+
+            const totalRev = bookings.reduce((sum, item) => sum + (item.price || 0), 0);
+            revStatEl.textContent = formatIDR(totalRev);
+
+            if (bookings.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-10 px-4 border-2 border-dashed border-rose-100 rounded-2xl">
+                        <p class="text-sm font-medium text-stone-500">Belum ada jadwal reservasi.</p>
+                        <p class="text-xs text-stone-400 mt-1">Gunakan formulir di samping untuk membuat booking baru.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = bookings.map(b => {
+                const isDone = b.status === 'Selesai';
+                return `
+                <div class="p-4 rounded-2xl border ${isDone ? 'border-stone-200 bg-stone-50/70' : 'border-rose-100 bg-rose-50/30'} transition-all">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-mono text-xs font-bold text-rose-900 bg-white px-2 py-0.5 rounded border border-rose-200">#${b.id}</span>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isDone ? 'bg-stone-200 text-stone-700' : 'bg-emerald-100 text-emerald-800'}">
+                                    ${b.status}
+                                </span>
+                            </div>
+                            <h4 class="font-bold text-sm text-stone-800 mt-1.5">${b.name}</h4>
+                            <p class="text-xs font-medium text-rose-800">${b.serviceName}</p>
+                        </div>
+                        <p class="font-bold text-xs text-gold-600 shrink-0">${formatIDR(b.price)}</p>
+                    </div>
+
+                    <div class="mt-2.5 pt-2.5 border-t border-rose-100/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-500">
+                        <span>📅 ${b.date} • ${b.time}</span>
+                        <span>👩‍🎨 ${b.artist.split(' (')[0]}</span>
+                    </div>
+
+                    <div class="mt-3 flex items-center gap-2">
+                        <button onclick="openTicketModal('${b.id}')" class="flex-1 py-1.5 px-3 rounded-lg bg-white border border-rose-200 text-rose-900 hover:bg-rose-900 hover:text-white text-xs font-semibold transition-all">
+                            Lihat E-Ticket
+                        </button>
+                        ${!isDone ? `
+                        <button onclick="markBookingDone('${b.id}')" class="py-1.5 px-3 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white text-xs font-semibold transition-all" title="Tandai Selesai">
+                            Selesai
+                        </button>` : ''}
+                        <button onclick="deleteBooking('${b.id}')" class="py-1.5 px-2.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition-all" title="Hapus Reservasi">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+            `}).join('');
+
+            lucide.createIcons();
+        }
+
+        function handleBookingSubmit(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const serviceId = document.getElementById('service-select').value;
+            const artist = document.querySelector('input[name="artist"]:checked').value;
+            const date = document.getElementById('book-date').value;
+            const time = document.getElementById('book-time').value;
+            const notes = document.getElementById('book-notes').value.trim() || 'Sesuai standar studio';
+
+            const serviceObj = SERVICES_DATA.find(s => s.id === serviceId);
+            const randomCode = 'LMN-' + Math.floor(1000 + Math.random() * 9000);
+
+            const newBooking = {
+                id: randomCode,
+                name,
+                phone,
+                serviceId,
+                serviceName: serviceObj.name,
+                price: serviceObj.price,
+                artist,
+                date,
+                time,
+                notes,
+                status: 'Terkonfirmasi'
+            };
+
+            bookings.unshift(newBooking);
+            saveBookings();
+            renderBookingsDashboard();
+
+            // Reset input nama & catatan saja agar mudah demo berulang
+            document.getElementById('cust-name').value = '';
+            document.getElementById('cust-phone').value = '';
+            document.getElementById('book-notes').value = '';
+
+            openTicketModal(newBooking.id);
+            showToast('Reservasi berhasil dibuat!');
+        }
+
+        function markBookingDone(id) {
+            const idx = bookings.findIndex(b => b.id === id);
+            if (idx !== -1) {
+                bookings[idx].status = 'Selesai';
+                saveBookings();
+                renderBookingsDashboard();
+                showToast(`Sesi #${id} ditandai selesai.`);
+            }
+        }
+
+        function deleteBooking(id) {
+            bookings = bookings.filter(b => b.id !== id);
+            saveBookings();
+            renderBookingsDashboard();
+            showToast(`Reservasi #${id} dihapus.`);
+        }
+
+        // ==================== E-TICKET MODAL FUNCTIONS ====================
+        function openTicketModal(bookingId) {
+            const b = bookings.find(item => item.id === bookingId);
+            if (!b) return;
+
+            activeTicketData = b;
+            document.getElementById('modal-ticket-id').textContent = `#${b.id}`;
+            document.getElementById('modal-cust-name').textContent = b.name;
+            document.getElementById('modal-cust-phone').textContent = b.phone;
+            document.getElementById('modal-datetime').textContent = `${b.date} | ${b.time}`;
+            document.getElementById('modal-artist').textContent = b.artist.split(' (')[0];
+            document.getElementById('modal-service').textContent = b.serviceName;
+            document.getElementById('modal-price').textContent = formatIDR(b.price);
+            document.getElementById('modal-notes').textContent = `Catatan: ${b.notes}`;
+
+            const modal = document.getElementById('ticket-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeTicketModal() {
+            const modal = document.getElementById('ticket-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyTicketSummary() {
+            if (!activeTicketData) return;
+            const text = `✨ E-TICKET LUMINA NAILS & BEAUTY ✨\nKode: #${activeTicketData.id}\nNama: ${activeTicketData.name}\nLayanan: ${activeTicketData.serviceName} (${formatIDR(activeTicketData.price)})\nJadwal: ${activeTicketData.date} pukul ${activeTicketData.time}\nArtist: ${activeTicketData.artist}\nCatatan: ${activeTicketData.notes}`;
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast('Ringkasan e-ticket berhasil disalin ke clipboard!');
+        }
+
+        // ==================== MOBILE MENU & INITIALIZATION ====================
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Tutup menu mobile saat link diklik
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        document.getElementById('booking-form').addEventListener('submit', handleBookingSubmit);
+
+        // Jalankan inisialisasi saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initCustomizer();
+            renderServices('Semua');
+            populateServiceDropdown();
+            setDefaultDate();
+            loadBookings();
+        });
+    </script>
+</body>
+</html>
